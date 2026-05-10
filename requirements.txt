@@ -1,0 +1,7 @@
+ultralytics
+opencv-python
+numpy
+loguru>=0.7.2
+scipy
+matplotlib
+torch>=2.3.0

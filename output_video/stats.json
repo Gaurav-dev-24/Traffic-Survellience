@@ -1,0 +1,14 @@
+{
+  "2_wheeler": {
+    "in": 0,
+    "out": 0
+  },
+  "4_wheeler": {
+    "in": 0,
+    "out": 1
+  },
+  "heavy_vehicle": {
+    "in": 0,
+    "out": 0
+  }
+}

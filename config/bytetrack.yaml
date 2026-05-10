@@ -1,0 +1,25 @@
+# ByteTrack tracker configuration – compatible with Ultralytics 8.3.x
+# Consumed by model.track(tracker="config/bytetrack.yaml").
+# Values mirror the Ultralytics 8.3 bundled defaults; edit to tune for
+# your specific camera and traffic density.
+
+tracker_type: bytetrack
+
+# First-pass association: high-confidence detections only
+track_high_thresh: 0.25
+
+# Second-pass association: allows low-confidence detections to link to
+# existing tracks (reduces ID switches on partial occlusion)
+track_low_thresh: 0.1
+
+# Minimum score to open a brand-new track from an unmatched detection
+new_track_thresh: 0.25
+
+# Frames a lost track is kept alive before being deleted
+track_buffer: 30
+
+# IoU distance threshold for the Hungarian assignment step
+match_thresh: 0.8
+
+# Fuse detection confidence into the IoU distance metric before matching
+fuse_score: True

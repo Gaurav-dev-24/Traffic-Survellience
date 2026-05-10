@@ -1,0 +1,221 @@
+2026-03-19 01:01:33 | INFO     | __main__ - ============================================================
+2026-03-19 01:01:33 | INFO     | __main__ -   Traffic Surveillance System  –  starting
+2026-03-19 01:01:33 | INFO     | __main__ - ============================================================
+2026-03-19 01:01:33 | INFO     | __main__ -   Input  : input_video/2.mp4
+2026-03-19 01:01:33 | INFO     | __main__ -   Output : output_video/2.mp4
+2026-03-19 01:01:33 | INFO     | __main__ -   Model  : yolov8n.pt
+2026-03-19 01:01:33 | INFO     | __main__ -   Tracker: bytetrack
+2026-03-19 01:01:33 | INFO     | __main__ - ============================================================
+2026-03-19 01:01:33 | INFO     | utils.kill_switch - KillSwitch armed (SIGINT + SIGTERM).
+2026-03-19 01:01:33 | INFO     | core.model_loader - No CUDA GPU detected – using CPU.
+2026-03-19 01:01:33 | INFO     | core.model_loader - Loading model from local path: yolov8n.pt
+2026-03-19 01:01:33 | INFO     | core.model_loader - All configured vehicle class IDs found in model.
+2026-03-19 01:01:33 | INFO     | core.model_loader - Model ready | weights: yolov8n.pt | device: cpu
+2026-03-19 01:01:33 | INFO     | core.tracker - Tracker initialised | type: bytetrack | config: config\bytetrack.yaml
+2026-03-19 01:01:33 | INFO     | core.detector - Detector initialised | classes: [1, 3, 2, 5, 7] | conf: 0.4 | iou: 0.5
+2026-03-19 01:01:33 | INFO     | logic.vehicle_mapper - VehicleMapper initialised | 5 class(es) mapped across 3 categorie(s).
+2026-03-19 01:01:33 | INFO     | logic.roi_filter - ROIFilter initialised | 4 vertices.
+2026-03-19 01:01:33 | INFO     | logic.line_counter - LineCounter ready | entry Y=360 | exit Y=560
+2026-03-19 01:01:33 | INFO     | pipeline.frame_capture - Video opened: input_video/2.mp4 | 768×432 @ 23.98 FPS | Total frames: 524
+2026-03-19 01:01:33 | INFO     | pipeline.video_writer - VideoWriter opened: output_video/2.mp4 | 768×432 @ 30.00 FPS
+2026-03-19 01:01:34 | INFO     | pipeline.frame_processor - Frame      0 | tracked= 13 | total IN=0 OUT=0
+2026-03-19 01:01:36 | INFO     | pipeline.frame_processor - Frame     30 | tracked= 13 | total IN=3 OUT=3
+2026-03-19 01:01:38 | INFO     | pipeline.frame_processor - Frame     60 | tracked=  9 | total IN=5 OUT=7
+2026-03-19 01:01:40 | INFO     | pipeline.frame_processor - Frame     90 | tracked=  8 | total IN=5 OUT=8
+2026-03-19 01:01:42 | INFO     | pipeline.frame_processor - Frame    120 | tracked= 12 | total IN=7 OUT=9
+2026-03-19 01:01:44 | INFO     | pipeline.frame_processor - Frame    150 | tracked= 14 | total IN=11 OUT=12
+2026-03-19 01:01:46 | INFO     | pipeline.frame_processor - Frame    180 | tracked=  9 | total IN=11 OUT=13
+2026-03-19 01:01:48 | INFO     | pipeline.frame_processor - Frame    210 | tracked= 13 | total IN=14 OUT=14
+2026-03-19 01:01:50 | INFO     | pipeline.frame_processor - Frame    240 | tracked= 13 | total IN=17 OUT=17
+2026-03-19 01:01:52 | INFO     | pipeline.frame_processor - Frame    270 | tracked= 15 | total IN=20 OUT=19
+2026-03-19 01:01:54 | INFO     | pipeline.frame_processor - Frame    300 | tracked= 12 | total IN=22 OUT=21
+2026-03-19 01:01:56 | INFO     | pipeline.frame_processor - Frame    330 | tracked= 12 | total IN=25 OUT=23
+2026-03-19 01:01:58 | INFO     | pipeline.frame_processor - Frame    360 | tracked= 11 | total IN=27 OUT=25
+2026-03-19 01:02:00 | INFO     | pipeline.frame_processor - Frame    390 | tracked= 12 | total IN=28 OUT=26
+2026-03-19 01:02:02 | INFO     | pipeline.frame_processor - Frame    420 | tracked=  9 | total IN=33 OUT=26
+2026-03-19 01:02:04 | INFO     | pipeline.frame_processor - Frame    450 | tracked=  7 | total IN=35 OUT=26
+2026-03-19 01:02:06 | INFO     | pipeline.frame_processor - Frame    480 | tracked=  7 | total IN=36 OUT=26
+2026-03-19 01:02:08 | INFO     | pipeline.frame_processor - Frame    510 | tracked=  9 | total IN=38 OUT=26
+2026-03-19 01:02:09 | INFO     | pipeline.frame_capture - End of video reached at frame 524.
+2026-03-19 01:02:09 | INFO     | pipeline.video_writer - VideoWriter released | frames written: 524 → output_video/2.mp4
+2026-03-19 01:02:09 | INFO     | pipeline.frame_capture - VideoCapture released.
+2026-03-19 01:02:09 | INFO     | __main__ - Processing complete | frames=524 | elapsed=36.4s | avg=14.4 FPS
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator - Stats saved (JSON): output_video\stats.json
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator - Stats saved (CSV): output_video\stats.csv
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator - Chart saved: output_video\stats_chart.png
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator -   FINAL VEHICLE COUNT SUMMARY
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator -   Category               IN     OUT    TOTAL
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator -   --------------------------------------------
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator -   2-Wheeler               0       0        0
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator -   4-Wheeler              37      25       62
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator -   Heavy Vehicle           2       1        3
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator -   --------------------------------------------
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator -   TOTAL                  39      26       65
+2026-03-19 01:02:09 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:02:09 | INFO     | __main__ - Traffic Surveillance System finished successfully.
+2026-03-19 01:02:53 | INFO     | __main__ - ============================================================
+2026-03-19 01:02:53 | INFO     | __main__ -   Traffic Surveillance System  –  starting
+2026-03-19 01:02:53 | INFO     | __main__ - ============================================================
+2026-03-19 01:02:53 | INFO     | __main__ -   Input  : input_video/3.mp4
+2026-03-19 01:02:53 | INFO     | __main__ -   Output : output_video/3.mp4
+2026-03-19 01:02:53 | INFO     | __main__ -   Model  : yolov8n.pt
+2026-03-19 01:02:53 | INFO     | __main__ -   Tracker: bytetrack
+2026-03-19 01:02:53 | INFO     | __main__ - ============================================================
+2026-03-19 01:02:53 | INFO     | utils.kill_switch - KillSwitch armed (SIGINT + SIGTERM).
+2026-03-19 01:02:53 | INFO     | core.model_loader - No CUDA GPU detected – using CPU.
+2026-03-19 01:02:53 | INFO     | core.model_loader - Loading model from local path: yolov8n.pt
+2026-03-19 01:02:53 | INFO     | core.model_loader - All configured vehicle class IDs found in model.
+2026-03-19 01:02:53 | INFO     | core.model_loader - Model ready | weights: yolov8n.pt | device: cpu
+2026-03-19 01:02:53 | INFO     | core.tracker - Tracker initialised | type: bytetrack | config: config\bytetrack.yaml
+2026-03-19 01:02:53 | INFO     | core.detector - Detector initialised | classes: [1, 3, 2, 5, 7] | conf: 0.4 | iou: 0.5
+2026-03-19 01:02:53 | INFO     | logic.vehicle_mapper - VehicleMapper initialised | 5 class(es) mapped across 3 categorie(s).
+2026-03-19 01:02:53 | INFO     | logic.roi_filter - ROIFilter initialised | 4 vertices.
+2026-03-19 01:02:53 | INFO     | logic.line_counter - LineCounter ready | entry Y=360 | exit Y=560
+2026-03-19 01:02:53 | INFO     | pipeline.frame_capture - Video opened: input_video/3.mp4 | 768×432 @ 23.98 FPS | Total frames: 460
+2026-03-19 01:02:53 | INFO     | pipeline.video_writer - VideoWriter opened: output_video/3.mp4 | 768×432 @ 30.00 FPS
+2026-03-19 01:02:54 | INFO     | pipeline.frame_processor - Frame      0 | tracked= 15 | total IN=0 OUT=0
+2026-03-19 01:02:56 | INFO     | pipeline.frame_processor - Frame     30 | tracked= 15 | total IN=2 OUT=0
+2026-03-19 01:02:58 | INFO     | pipeline.frame_processor - Frame     60 | tracked= 16 | total IN=3 OUT=2
+2026-03-19 01:03:00 | INFO     | pipeline.frame_processor - Frame     90 | tracked= 16 | total IN=4 OUT=6
+2026-03-19 01:03:02 | INFO     | pipeline.frame_processor - Frame    120 | tracked= 12 | total IN=5 OUT=8
+2026-03-19 01:03:04 | INFO     | pipeline.frame_processor - Frame    150 | tracked= 15 | total IN=7 OUT=9
+2026-03-19 01:03:07 | INFO     | pipeline.frame_processor - Frame    180 | tracked= 14 | total IN=7 OUT=11
+2026-03-19 01:03:09 | INFO     | pipeline.frame_processor - Frame    210 | tracked= 11 | total IN=8 OUT=11
+2026-03-19 01:03:11 | INFO     | pipeline.frame_processor - Frame    240 | tracked= 13 | total IN=9 OUT=12
+2026-03-19 01:03:12 | INFO     | pipeline.frame_processor - Frame    270 | tracked= 11 | total IN=10 OUT=12
+2026-03-19 01:03:14 | INFO     | pipeline.frame_processor - Frame    300 | tracked= 12 | total IN=14 OUT=12
+2026-03-19 01:03:16 | INFO     | pipeline.frame_processor - Frame    330 | tracked= 11 | total IN=14 OUT=14
+2026-03-19 01:03:18 | INFO     | pipeline.frame_processor - Frame    360 | tracked=  9 | total IN=15 OUT=15
+2026-03-19 01:03:20 | INFO     | pipeline.frame_processor - Frame    390 | tracked=  8 | total IN=16 OUT=17
+2026-03-19 01:03:22 | INFO     | pipeline.frame_processor - Frame    420 | tracked= 15 | total IN=16 OUT=20
+2026-03-19 01:03:24 | INFO     | pipeline.frame_processor - Frame    450 | tracked= 17 | total IN=16 OUT=20
+2026-03-19 01:03:25 | INFO     | pipeline.frame_capture - End of video reached at frame 460.
+2026-03-19 01:03:25 | INFO     | pipeline.video_writer - VideoWriter released | frames written: 460 → output_video/3.mp4
+2026-03-19 01:03:25 | INFO     | pipeline.frame_capture - VideoCapture released.
+2026-03-19 01:03:25 | INFO     | __main__ - Processing complete | frames=460 | elapsed=32.0s | avg=14.4 FPS
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator - Stats saved (JSON): output_video\stats.json
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator - Stats saved (CSV): output_video\stats.csv
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator - Chart saved: output_video\stats_chart.png
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator -   FINAL VEHICLE COUNT SUMMARY
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator -   Category               IN     OUT    TOTAL
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator -   --------------------------------------------
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator -   2-Wheeler               0       0        0
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator -   4-Wheeler              16      20       36
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator -   Heavy Vehicle           0       1        1
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator -   --------------------------------------------
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator -   TOTAL                  16      21       37
+2026-03-19 01:03:25 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:03:25 | INFO     | __main__ - Traffic Surveillance System finished successfully.
+2026-03-19 01:04:01 | INFO     | __main__ - ============================================================
+2026-03-19 01:04:01 | INFO     | __main__ -   Traffic Surveillance System  –  starting
+2026-03-19 01:04:01 | INFO     | __main__ - ============================================================
+2026-03-19 01:04:01 | INFO     | __main__ -   Input  : input_video/4.mp4
+2026-03-19 01:04:01 | INFO     | __main__ -   Output : output_video/4.mp4
+2026-03-19 01:04:01 | INFO     | __main__ -   Model  : yolov8n.pt
+2026-03-19 01:04:01 | INFO     | __main__ -   Tracker: bytetrack
+2026-03-19 01:04:01 | INFO     | __main__ - ============================================================
+2026-03-19 01:04:01 | INFO     | utils.kill_switch - KillSwitch armed (SIGINT + SIGTERM).
+2026-03-19 01:04:01 | INFO     | core.model_loader - No CUDA GPU detected – using CPU.
+2026-03-19 01:04:01 | INFO     | core.model_loader - Loading model from local path: yolov8n.pt
+2026-03-19 01:04:01 | INFO     | core.model_loader - All configured vehicle class IDs found in model.
+2026-03-19 01:04:01 | INFO     | core.model_loader - Model ready | weights: yolov8n.pt | device: cpu
+2026-03-19 01:04:01 | INFO     | core.tracker - Tracker initialised | type: bytetrack | config: config\bytetrack.yaml
+2026-03-19 01:04:01 | INFO     | core.detector - Detector initialised | classes: [1, 3, 2, 5, 7] | conf: 0.4 | iou: 0.5
+2026-03-19 01:04:01 | INFO     | logic.vehicle_mapper - VehicleMapper initialised | 5 class(es) mapped across 3 categorie(s).
+2026-03-19 01:04:01 | INFO     | logic.roi_filter - ROIFilter initialised | 4 vertices.
+2026-03-19 01:04:01 | INFO     | logic.line_counter - LineCounter ready | entry Y=360 | exit Y=560
+2026-03-19 01:04:01 | INFO     | pipeline.frame_capture - Video opened: input_video/4.mp4 | 898×506 @ 30.00 FPS | Total frames: 616
+2026-03-19 01:04:01 | INFO     | pipeline.video_writer - VideoWriter opened: output_video/4.mp4 | 898×506 @ 30.00 FPS
+2026-03-19 01:04:02 | INFO     | pipeline.frame_processor - Frame      0 | tracked=  7 | total IN=0 OUT=0
+2026-03-19 01:04:05 | INFO     | pipeline.frame_processor - Frame     30 | tracked= 10 | total IN=0 OUT=1
+2026-03-19 01:04:07 | INFO     | pipeline.frame_processor - Frame     60 | tracked=  8 | total IN=0 OUT=3
+2026-03-19 01:04:09 | INFO     | pipeline.frame_processor - Frame     90 | tracked= 10 | total IN=0 OUT=5
+2026-03-19 01:04:11 | INFO     | pipeline.frame_processor - Frame    120 | tracked=  9 | total IN=0 OUT=6
+2026-03-19 01:04:13 | INFO     | pipeline.frame_processor - Frame    150 | tracked= 10 | total IN=0 OUT=9
+2026-03-19 01:04:15 | INFO     | pipeline.frame_processor - Frame    180 | tracked= 12 | total IN=1 OUT=10
+2026-03-19 01:04:17 | INFO     | pipeline.frame_processor - Frame    210 | tracked= 10 | total IN=1 OUT=10
+2026-03-19 01:04:19 | INFO     | pipeline.frame_processor - Frame    240 | tracked= 10 | total IN=1 OUT=11
+2026-03-19 01:04:21 | INFO     | pipeline.frame_processor - Frame    270 | tracked= 11 | total IN=1 OUT=14
+2026-03-19 01:04:24 | INFO     | pipeline.frame_processor - Frame    300 | tracked= 12 | total IN=1 OUT=15
+2026-03-19 01:04:26 | INFO     | pipeline.frame_processor - Frame    330 | tracked= 13 | total IN=1 OUT=17
+2026-03-19 01:04:28 | INFO     | pipeline.frame_processor - Frame    360 | tracked= 10 | total IN=1 OUT=20
+2026-03-19 01:04:30 | INFO     | pipeline.frame_processor - Frame    390 | tracked= 13 | total IN=2 OUT=20
+2026-03-19 01:04:32 | INFO     | pipeline.frame_processor - Frame    420 | tracked=  9 | total IN=2 OUT=22
+2026-03-19 01:04:34 | INFO     | pipeline.frame_processor - Frame    450 | tracked= 11 | total IN=2 OUT=22
+2026-03-19 01:04:36 | INFO     | pipeline.frame_processor - Frame    480 | tracked= 12 | total IN=3 OUT=23
+2026-03-19 01:04:38 | INFO     | pipeline.frame_processor - Frame    510 | tracked= 10 | total IN=3 OUT=24
+2026-03-19 01:04:41 | INFO     | pipeline.frame_processor - Frame    540 | tracked= 12 | total IN=4 OUT=25
+2026-03-19 01:04:43 | INFO     | pipeline.frame_processor - Frame    570 | tracked= 10 | total IN=5 OUT=25
+2026-03-19 01:04:45 | INFO     | pipeline.frame_processor - Frame    600 | tracked=  4 | total IN=5 OUT=27
+2026-03-19 01:04:46 | INFO     | pipeline.frame_capture - End of video reached at frame 616.
+2026-03-19 01:04:46 | INFO     | pipeline.video_writer - VideoWriter released | frames written: 616 → output_video/4.mp4
+2026-03-19 01:04:46 | INFO     | pipeline.frame_capture - VideoCapture released.
+2026-03-19 01:04:46 | INFO     | __main__ - Processing complete | frames=616 | elapsed=44.7s | avg=13.8 FPS
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator - Stats saved (JSON): output_video\stats.json
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator - Stats saved (CSV): output_video\stats.csv
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator - Chart saved: output_video\stats_chart.png
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator -   FINAL VEHICLE COUNT SUMMARY
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator -   Category               IN     OUT    TOTAL
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator -   --------------------------------------------
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator -   2-Wheeler               0       6        6
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator -   4-Wheeler               4      20       24
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator -   Heavy Vehicle           1       1        2
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator -   --------------------------------------------
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator -   TOTAL                   5      27       32
+2026-03-19 01:04:46 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:04:46 | INFO     | __main__ - Traffic Surveillance System finished successfully.
+2026-03-19 01:06:04 | INFO     | __main__ - ============================================================
+2026-03-19 01:06:04 | INFO     | __main__ -   Traffic Surveillance System  –  starting
+2026-03-19 01:06:04 | INFO     | __main__ - ============================================================
+2026-03-19 01:06:04 | INFO     | __main__ -   Input  : input_video/5.mp4
+2026-03-19 01:06:04 | INFO     | __main__ -   Output : output_video/5.mp4
+2026-03-19 01:06:04 | INFO     | __main__ -   Model  : yolov8n.pt
+2026-03-19 01:06:04 | INFO     | __main__ -   Tracker: bytetrack
+2026-03-19 01:06:04 | INFO     | __main__ - ============================================================
+2026-03-19 01:06:04 | INFO     | utils.kill_switch - KillSwitch armed (SIGINT + SIGTERM).
+2026-03-19 01:06:04 | INFO     | core.model_loader - No CUDA GPU detected – using CPU.
+2026-03-19 01:06:04 | INFO     | core.model_loader - Loading model from local path: yolov8n.pt
+2026-03-19 01:06:05 | INFO     | core.model_loader - All configured vehicle class IDs found in model.
+2026-03-19 01:06:05 | INFO     | core.model_loader - Model ready | weights: yolov8n.pt | device: cpu
+2026-03-19 01:06:05 | INFO     | core.tracker - Tracker initialised | type: bytetrack | config: config\bytetrack.yaml
+2026-03-19 01:06:05 | INFO     | core.detector - Detector initialised | classes: [1, 3, 2, 5, 7] | conf: 0.4 | iou: 0.5
+2026-03-19 01:06:05 | INFO     | logic.vehicle_mapper - VehicleMapper initialised | 5 class(es) mapped across 3 categorie(s).
+2026-03-19 01:06:05 | INFO     | logic.roi_filter - ROIFilter initialised | 4 vertices.
+2026-03-19 01:06:05 | INFO     | logic.line_counter - LineCounter ready | entry Y=360 | exit Y=560
+2026-03-19 01:06:05 | INFO     | pipeline.frame_capture - Video opened: input_video/5.mp4 | 1920×1080 @ 30.07 FPS | Total frames: 300
+2026-03-19 01:06:05 | INFO     | pipeline.video_writer - VideoWriter opened: output_video/5.mp4 | 1920×1080 @ 30.00 FPS
+2026-03-19 01:06:06 | INFO     | pipeline.frame_processor - Frame      0 | tracked=  1 | total IN=0 OUT=0
+2026-03-19 01:06:08 | INFO     | pipeline.frame_processor - Frame     30 | tracked=  1 | total IN=0 OUT=0
+2026-03-19 01:06:11 | INFO     | pipeline.frame_processor - Frame     60 | tracked=  0 | total IN=0 OUT=0
+2026-03-19 01:06:13 | INFO     | pipeline.frame_processor - Frame     90 | tracked=  0 | total IN=0 OUT=0
+2026-03-19 01:06:16 | INFO     | pipeline.frame_processor - Frame    120 | tracked=  0 | total IN=0 OUT=0
+2026-03-19 01:06:18 | INFO     | pipeline.frame_processor - Frame    150 | tracked=  0 | total IN=0 OUT=0
+2026-03-19 01:06:21 | INFO     | pipeline.frame_processor - Frame    180 | tracked=  2 | total IN=0 OUT=0
+2026-03-19 01:06:23 | INFO     | pipeline.frame_processor - Frame    210 | tracked=  2 | total IN=0 OUT=0
+2026-03-19 01:06:25 | INFO     | pipeline.frame_processor - Frame    240 | tracked=  0 | total IN=0 OUT=1
+2026-03-19 01:06:28 | INFO     | pipeline.frame_processor - Frame    270 | tracked=  2 | total IN=0 OUT=1
+2026-03-19 01:06:30 | INFO     | pipeline.frame_capture - End of video reached at frame 300.
+2026-03-19 01:06:30 | INFO     | pipeline.video_writer - VideoWriter released | frames written: 300 → output_video/5.mp4
+2026-03-19 01:06:30 | INFO     | pipeline.frame_capture - VideoCapture released.
+2026-03-19 01:06:30 | INFO     | __main__ - Processing complete | frames=300 | elapsed=25.6s | avg=11.7 FPS
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator - Stats saved (JSON): output_video\stats.json
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator - Stats saved (CSV): output_video\stats.csv
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator - Chart saved: output_video\stats_chart.png
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator -   FINAL VEHICLE COUNT SUMMARY
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator -   Category               IN     OUT    TOTAL
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator -   --------------------------------------------
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator -   2-Wheeler               0       0        0
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator -   4-Wheeler               0       1        1
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator -   Heavy Vehicle           0       0        0
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator -   --------------------------------------------
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator -   TOTAL                   0       1        1
+2026-03-19 01:06:30 | INFO     | pipeline.stats_generator - ==========================================================
+2026-03-19 01:06:30 | INFO     | __main__ - Traffic Surveillance System finished successfully.
