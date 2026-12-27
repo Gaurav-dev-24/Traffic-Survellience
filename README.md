@@ -1,197 +1,77 @@
 # Traffic Surveillance System
 
-> An intelligent traffic surveillance solution for real-time monitoring, analysis, and traffic flow optimization.
+Detects, tracks and counts vehicles in recorded traffic video using YOLOv8 and ByteTrack.
 
-![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)
-![Status](https://img.shields.io/badge/status-Active-success)
+For each video, the system draws bounding boxes and live counts on the frames, then saves an annotated video and a count report.
 
-## 📋 Table of Contents
+## What it does
 
-- [Overview](#overview)
-- [Features](#features)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Architecture](#architecture)
-- [Configuration](#configuration)
-- [Contributing](#contributing)
-- [License](#license)
-- [Support](#support)
+- Detects bicycles, motorcycles, cars, buses and trucks with YOLOv8n.
+- Tracks each vehicle across frames with ByteTrack, so it is not counted twice at the same line.
+- Counts vehicles IN and OUT as they cross two horizontal lines.
+- Groups counts into 2-wheeler, 4-wheeler and heavy vehicle.
+- Ignores vehicles outside a region of interest that you can set.
+- Saves results as JSON, CSV and a bar chart.
+- Stops safely on Ctrl+C and keeps the partial output video.
 
-## 🎯 Overview
+## Test runs
 
-Traffic Surveillance System is a comprehensive Python-based application designed to monitor, analyze, and optimize traffic flow in real-time. The system leverages advanced computer vision and data analytics to provide actionable insights for traffic management and urban planning.
+Run on a CPU, with no GPU. Figures are from `logs/traffic_surveillance.log`.
 
-## ✨ Features
+| Video | Resolution | Frames | Average speed | Line crossings counted |
+|---|---|---|---|---|
+| 2.mp4 | 768 × 432 | 524 | 14.4 FPS | 65 |
+| 3.mp4 | 768 × 432 | 460 | 14.4 FPS | 37 |
+| 4.mp4 | 898 × 506 | 616 | 13.8 FPS | 32 |
+| 5.mp4 | 1920 × 1080 | 300 | 11.7 FPS | 1 |
 
-- **Real-time Traffic Monitoring**: Continuous surveillance of traffic patterns and vehicle movement
-- **Vehicle Detection & Tracking**: Advanced algorithms for identifying and tracking vehicles across camera feeds
-- **Traffic Flow Analysis**: Comprehensive analytics on traffic density, speed, and congestion levels
-- **Alert System**: Automated alerts for traffic anomalies and congestion events
-- **Data Visualization**: Interactive dashboards for monitoring traffic metrics
-- **Multi-Camera Support**: Seamless integration with multiple surveillance cameras
-- **Historical Data Storage**: Persistent storage of traffic data for trend analysis
-- **Performance Metrics**: Real-time KPIs and performance indicators
+These counts have not been checked against a manual count.
 
-## 🔧 Requirements
-
-- Python 3.8 or higher
-- pip (Python package manager)
-- System requirements:
-  - RAM: 4GB minimum (8GB recommended)
-  - Storage: 10GB minimum for database and logs
-  - Processor: Dual-core minimum (quad-core recommended)
-
-## 📦 Installation
-
-### Clone the Repository
+## How to run
 
 ```bash
 git clone https://github.com/Gaurav-dev-24/Traffic-Survellience.git
 cd Traffic-Survellience
-```
-
-### Create Virtual Environment
-
-```bash
 python -m venv venv
-
-# Activate virtual environment
-# On Windows
-venv\Scripts\activate
-# On macOS/Linux
-source venv/bin/activate
-```
-
-### Install Dependencies
-
-```bash
+source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-## 🚀 Usage
-
-### Basic Usage
-
-```python
-from traffic_surveillance import TrafficMonitor
-
-# Initialize the surveillance system
-monitor = TrafficMonitor(config_file='config.yaml')
-
-# Start monitoring
-monitor.start()
-
-# Access real-time data
-traffic_data = monitor.get_current_traffic()
-print(traffic_data)
-```
-
-### Running the Application
-
-```bash
 python main.py
 ```
 
-### Configuration
+Set the input and output videos in `config/global_config.py`.
 
-Create a `config.yaml` file in the project root:
+## Main settings
 
-```yaml
-camera:
-  sources:
-    - rtsp://camera1.local/stream
-    - rtsp://camera2.local/stream
-  frame_rate: 30
+All settings are in `config/global_config.py`.
 
-detection:
-  model: yolov3
-  confidence_threshold: 0.5
+| Setting | Default | Meaning |
+|---|---|---|
+| `INPUT_VIDEO_PATH` | `input_video/5.mp4` | Video to process |
+| `OUTPUT_VIDEO_PATH` | `output_video/5.mp4` | Annotated video to save |
+| `CONFIDENCE_THRESHOLD` | `0.40` | Minimum detection confidence |
+| `ROI_POLYGON_POINTS` | 1280 × 720 area | Region to monitor |
+| `ENTRY_LINE_COORDS` | y = 360 | First counting line |
+| `EXIT_LINE_COORDS` | y = 560 | Second counting line |
 
-storage:
-  database: traffic_data.db
-  log_path: ./logs
-```
-
-## 🏗️ Architecture
-
-The system is organized into the following modules:
+## Project structure
 
 ```
-Traffic-Survellience/
-├── core/
-│   ├── detection.py      # Vehicle detection engine
-│   ├── tracking.py       # Vehicle tracking algorithms
-│   └── analyzer.py       # Traffic analysis module
-├── camera/
-│   ├── capture.py        # Camera feed capture
-│   └── processor.py      # Frame processing
-├── database/
-│   └── storage.py        # Data persistence layer
-├── utils/
-│   ├── config.py         # Configuration management
-│   └── logger.py         # Logging utilities
-├── main.py               # Application entry point
-└── requirements.txt      # Python dependencies
+config/      Settings and ByteTrack configuration
+core/        Model loading, detection and tracking
+logic/       Region filter, line counting, vehicle categories
+pipeline/    Video reading, frame processing, video writing, reports
+utils/       Logging and safe shutdown
+main.py      Entry point
 ```
 
-## ⚙️ Configuration
+## Limitations
 
-### Environment Variables
+- The region and counting lines are set for 1280 × 720 video. Adjust them for other sizes: on 768 × 432 video, the second line falls outside the frame.
+- It works on recorded video files, not live cameras.
+- It uses the standard pre-trained YOLOv8n weights, with no custom training.
 
-```bash
-# Camera configuration
-CAMERA_SOURCE=rtsp://your-camera-url
-FRAME_RATE=30
+The original build specification is in `Agentic_AI_Prompt.md`.
 
-# Detection settings
-DETECTION_MODEL=yolov3
-CONFIDENCE_THRESHOLD=0.5
+## Author
 
-# Database configuration
-DB_PATH=./traffic_data.db
-LOG_LEVEL=INFO
-```
-
-## 🤝 Contributing
-
-We welcome contributions from the community! Here's how to get started:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-### Development Setup
-
-```bash
-# Install development dependencies
-pip install -r requirements-dev.txt
-
-# Run tests
-python -m pytest
-
-# Format code
-black .
-
-# Lint code
-pylint src/
-```
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 💬 Support
-
-For support, please:
-
-- Check the [Issues](https://github.com/Gaurav-dev-24/Traffic-Survellience/issues) page for existing solutions
-- Create a new issue with a detailed description
-- Contact the maintainers directly
-
----
-
-**Built with ❤️ by [Gaurav-dev-24](https://github.com/Gaurav-dev-24)**
+Gaurav Jangid
